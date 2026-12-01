@@ -27,6 +27,8 @@ jobs:
           mkdir -p dist
           typst compile src/main.typ "dist/Математический анализ I семестр — Билеты и план подготовки.pdf"
           typst compile --root . src/solutions.typ "dist/Математический анализ I семестр — Решённые задачи.pdf"
+          cp "dist/Математический анализ I семестр — Билеты и план подготовки.pdf" dist/matan-sem1-study-guide.pdf
+          cp "dist/Математический анализ I семестр — Решённые задачи.pdf" dist/matan-sem1-solutions.pdf
 
       - name: Upload compiled PDF artifacts
         uses: actions/upload-artifact@v4
@@ -45,5 +47,5 @@ jobs:
           body: Автоматическая бета-сборка для коммита ${{ github.sha }}.
           prerelease: true
           files: |
-            dist/Математический анализ I семестр — Билеты и план подготовки.pdf
-            dist/Математический анализ I семестр — Решённые задачи.pdf
+            dist/matan-sem1-study-guide.pdf
+            dist/matan-sem1-solutions.pdf
