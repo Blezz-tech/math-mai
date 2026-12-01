@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Математический анализ · I семестр</title>
+  <style>
+    :root {
+      --navy: #1b365d;
+      --steel: #2d5a88;
+      --muted: #526478;
+      --border: #c9d5e2;
+      --ice: #f2f6fb;
+      --bg: #f8fafc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: #1a1f26;
+      line-height: 1.6;
+      padding: 3rem 1.25rem;
+    }
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 2px solid var(--border);
+    }
+    h1 {
+      color: var(--navy);
+      font-size: 1.9rem;
+      margin-bottom: 0.4rem;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+    }
+    .card {
+      display: block;
+      text-decoration: none;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: 6px;
+      padding: 1.4rem 1.5rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(27, 54, 93, 0.08);
+      border-color: var(--steel);
+    }
+    .card h2 {
+      color: var(--navy);
+      font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .card .path {
+      display: inline-block;
+      margin-top: 0.9rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      color: var(--steel);
+      background: var(--ice);
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+    }
+    footer {
+      text-align: center;
+      margin-top: 3rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    footer a { color: var(--steel); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Математический анализ · I семестр</h1>
+      <p class="subtitle">Учебные материалы, билеты и решения задач (HTML-версия из Typst)</p>
+    </header>
+
+    <div class="cards">
+      <a class="card" href="./matan-sem1-study-guide/">
+        <h2>Билеты и план подготовки</h2>
+        <p>Все 21 билет (42 вопроса) с доказательствами, сравнение с Зоричем, 11 вариантов контрольной работы, шпаргалка формул и план подготовки.</p>
+        <span class="path">/matan-sem1-study-guide</span>
+      </a>
+
+      <a class="card" href="./matan-sem1-solutions/">
+        <h2>Сборник решённых задач</h2>
+        <p>Подробные решения задач из сборника Б. П. Демидовича, контрольных работ и типовых примеров с практики.</p>
+        <span class="path">/matan-sem1-solutions</span>
+      </a>
+    </div>
+
+    <footer>
+      PDF-версии доступны в <a href="https://github.com/Blezz-tech/math-mai/releases">GitHub Releases</a>.
+    </footer>
+  </div>
+</body>
+</html>
