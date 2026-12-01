@@ -28,8 +28,21 @@ jobs:
         run: |
           mkdir -p _site/matan-sem1-study-guide _site/matan-sem1-solutions
           cp docs/index.html _site/index.html
+          cp docs/style.css _site/style.css
           typst compile --features html --format html src/main.typ _site/matan-sem1-study-guide/index.html
           typst compile --features html --format html --root . src/solutions.typ _site/matan-sem1-solutions/index.html
+          python3 -c '
+          for path in ["_site/matan-sem1-study-guide/index.html", "_site/matan-sem1-solutions/index.html"]:
+              with open(path, "r", encoding="utf-8") as f:
+                  html = f.read()
+              css_link = "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"><link rel=\"stylesheet\" href=\"../style.css\">"
+              nav = "<div class=\"page-wrapper\"><div class=\"top-nav\"><a href=\"../\">← На главную</a><span>Математический анализ · I семестр</span></div>"
+              html = html.replace("</head>", css_link + "</head>", 1)
+              html = html.replace("<body>", "<body>" + nav, 1)
+              html = html.replace("</body>", "</div></body>", 1)
+              with open(path, "w", encoding="utf-8") as f:
+                  f.write(html)
+          '
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
