@@ -1,19 +1,20 @@
-name: Build PDF
+name: Build PDF & Beta Release
 
 on:
   push:
     branches: [main]
-    paths:
-      - "src/**"
-      - ".github/workflows/build.yml"
   pull_request:
     paths:
       - "src/**"
+      - "solutions/**"
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -21,13 +22,30 @@ jobs:
       - name: Setup Typst
         uses: typst-community/setup-typst@v4
 
-      - name: Compile study guide PDF
+      - name: Compile PDF documents
         run: |
           mkdir -p dist
           typst compile src/main.typ "dist/Математический анализ I семестр — Билеты и план подготовки.pdf"
+          typst compile --root . src/solutions.typ "dist/Математический анализ I семестр — Решённые задачи.pdf"
 
-      - name: Upload compiled PDF artifact
+      - name: Upload compiled PDF artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: matan-sem1-study-guide-pdf
-          path: "dist/Математический анализ I семестр — Билеты и план подготовки.pdf"
+          name: matan-sem1-pdfs
+          path: |
+            dist/Математический анализ I семестр — Билеты и план подготовки.pdf
+            dist/Математический анализ I семестр — Решённые задачи.pdf
+
+      - name: Create beta release on main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          SHORT_SHA="${GITHUB_SHA::7}"
+          TAG="beta-r${{ github.run_number }}-${SHORT_SHA}"
+          gh release create "$TAG" \
+            "dist/Математический анализ I семестр — Билеты и план подготовки.pdf" \
+            "dist/Математический анализ I семестр — Решённые задачи.pdf" \
+            --title "Beta r${{ github.run_number }} (${SHORT_SHA})" \
+            --notes "Автоматическая бета-сборка для коммита ${GITHUB_SHA}." \
+            --prerelease
